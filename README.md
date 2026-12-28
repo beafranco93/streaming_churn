@@ -1,69 +1,147 @@
-Churn Streaming
-📌 Visão Geral
-Este projeto analisa a base de clientes de um serviço de streaming por assinatura para entender quem cancela, por quê e em que momento da vida do cliente o cancelamento (churn) acontece. Utilizamos análise exploratória de dados (limpeza, análise univariada e bivariada) e frameworks de negócio (cohort, RFM e Pareto) para transformar um extrato bruto de clientes em hipóteses acionáveis sobre retenção.
+# 📊 Churn Streaming
 
-📄 Veja a análise no Jupyter Notebook
+> **Análise de retenção e cancelamento de assinantes**  
+> Exploramos qualidade dos dados, comportamento dos clientes e principais sinais associados ao churn.
 
-notebooks/Estatística_I.ipynb
+## 📌 Visão Geral
 
-💼 Entendimento do Negócio
-Em um serviço de assinatura, reter um cliente custa muito menos do que adquirir um novo — por isso, entender o churn é uma das análises de maior impacto financeiro. A empresa deste caso desconfia que vem perdendo assinantes, mas não sabe quem cancela, por que cancela, nem em que momento da relação isso acontece. Este projeto explora os dados para responder a essas perguntas antes de qualquer modelo preditivo.
+Este projeto analisa a base de clientes de um serviço de streaming por assinatura para entender **quem cancela, por quê e em que momento da vida do cliente o cancelamento (churn) acontece**.
 
-Tipos de Análise Realizados:
+Utilizamos análise exploratória de dados — limpeza, análise univariada e bivariada — e frameworks de negócio — cohort, RFM e Pareto — para transformar uma base bruta em **hipóteses acionáveis sobre retenção**.
 
-Análise univariada com limpeza e tratamento de dados
-Análise bivariada (relação de cada variável com o churn)
-Análise de retenção por Cohort
-Segmentação de clientes com RFM adaptado para assinatura
-Análise de Pareto dos motivos de cancelamento
-Principais Indicadores Chave de Desempenho:
+### 📄 Análise completa
 
-Taxa de churn (geral e por segmento)
-Retenção por safra de assinatura (cohort)
-NPS por grupo de churn
-Tempo de vida do cliente (meses de assinatura)
-📊 Análise do Modelo Atual
-A base bruta chegou com diversos problemas de qualidade típicos de um extrato exportado às pressas de múltiplos sistemas: valores em escalas misturadas, categorias escritas de várias formas, ausências disfarçadas e datas armazenadas como texto. A primeira etapa do projeto foi diagnosticar e tratar esses problemas — porque nenhuma conclusão é confiável sobre um dado sujo.
+- **Notebook:** [`Estatística I`](notebooks/Estatística_I.ipynb)
 
-Um cuidado central da análise foi o viés de maturação: clientes muito recentes aparecem como "não churn" apenas porque ainda não tiveram tempo de cancelar. Para comparar os grupos de forma justa, a análise de churn considerou apenas clientes com pelo menos 220 dias de assinatura — uma premissa assumida e registrada explicitamente.
+---
 
-🛠 Pré-processamento
-O pré-processamento foi conduzido com python, tratando cada problema de qualidade de forma justificada (corrigir, remover, manter ou imputar), e criando as variáveis necessárias para os frameworks.
+## 💼 Entendimento do Negócio
 
-Considerações Importantes:
+Em um serviço de assinatura, **reter um cliente custa muito menos do que adquirir um novo**. Por isso, entender o churn é uma das análises de maior impacto financeiro.
 
-Variáveis de engajamento (dias ativos, recência, horas assistidas) são contaminadas pelo próprio churn (vazamento de target) — quem cancelou parou de usar porque saiu, não o contrário — e por isso não foram usadas para explicar o churn.
-Etapas do Pré-processamento:
+A empresa deste caso desconfia que vem perdendo assinantes, mas não sabe:
 
-Remoção de clientes duplicados (cliente_id repetido)
-Conversão das colunas de data para o tipo datetime
-Padronização de categorias (plano, canal_aquisicao) e tratamento de ausências disfarçadas ("?" na região)
-Correção de escala em valor_mensal (valores em centavos divididos por 100)
-Tratamento de valores impossíveis em idade
-Feature engineering: recencia, meses_assinatura e receita_acumulada
-🤖 Frameworks e Avaliação
-Este projeto aplica frameworks de análise de negócio para extrair valor dos dados de forma estatística:
+- quem cancela;
+- por que cancela;
+- em que momento da relação o cancelamento acontece.
 
-Cohort: matriz de retenção por safra de assinatura, lida por linha, coluna e diagonal.
-RFM adaptado: como não há compra repetida, adaptamos as três dimensões — Recência (dias desde o último acesso), Frequência (uso no último mês) e Monetário (valor do plano) — validando a segmentação pela taxa de churn de cada grupo.
-Pareto: concentração dos motivos de cancelamento, para identificar os poucos motivos que respondem pela maioria das saídas.
-📈 Insights e Conclusões
-As principais descobertas da análise:
+Este projeto explora os dados para responder a essas perguntas antes de qualquer modelo preditivo.
 
-O NPS é o sinal mais forte de churn: clientes que cancelaram tinham NPS médio de 4,1, contra 7,4 dos que permaneceram.
-A retenção piorou nas safras mais recentes: comparando o mesmo mês de vida entre coortes, as safras de 2023 retêm menos que as de 2022 — um alerta sobre a qualidade da aquisição ou da experiência ao longo do tempo.
-O plano Básico tem a maior taxa de cancelamento, enquanto idade, região e ciclo (mensal/anual) praticamente não separam os grupos.
-Poucos motivos concentram a maioria dos cancelamentos (Pareto), indicando que os esforços devem se concentrar em Preço ou Conteúdos Novos (a verificar com análises de custo, benchmarking com concorrentes, etc)
-Nota importante: Todas as conclusões são hipóteses embasadas, não relações causais provadas. Confirmar causa exigiria experimentação (ex.: testes A/B).
+### Tipos de análise realizados
 
-📜 Estrutura do Projeto
-A estrutura de diretórios do projeto foi organizada da seguinte forma:
+- **Análise univariada:** limpeza e tratamento dos dados.
+- **Análise bivariada:** relação de cada variável com o churn.
+- **Análise de retenção por cohort:** acompanhamento das safras de assinatura.
+- **Segmentação RFM adaptada:** versão para serviços por assinatura.
+- **Análise de Pareto:** concentração dos motivos de cancelamento.
 
+### Principais indicadores
+
+- Taxa de churn geral e por segmento.
+- Retenção por safra de assinatura — **cohort**.
+- NPS por grupo de churn.
+- Tempo de vida do cliente em meses de assinatura.
+
+---
+
+## 📊 Análise do Modelo Atual
+
+A base bruta chegou com diversos problemas típicos de um extrato exportado às pressas de múltiplos sistemas:
+
+- valores em escalas misturadas;
+- categorias escritas de várias formas;
+- ausências disfarçadas;
+- datas armazenadas como texto.
+
+A primeira etapa foi diagnosticar e tratar esses problemas, porque **nenhuma conclusão é confiável sobre dados sujos**.
+
+> **Importante — viés de maturação**  
+> Clientes muito recentes podem aparecer como “não churn” apenas porque ainda não tiveram tempo suficiente para cancelar. Para comparar os grupos de forma justa, a análise considerou somente clientes com **pelo menos 220 dias de assinatura**, premissa registrada e aplicada explicitamente.
+
+---
+
+## 🛠️ Pré-processamento
+
+O pré-processamento foi conduzido em Python, tratando cada problema de qualidade de forma justificada — corrigir, remover, manter ou imputar — e criando as variáveis necessárias para os frameworks.
+
+### ⚠️ Considerações importantes
+
+- Variáveis de engajamento — dias ativos, recência e horas assistidas — são contaminadas pelo próprio churn, caracterizando possível vazamento de target.
+- Quem cancelou deixou de usar o serviço porque saiu, e não o contrário.
+- Por esse motivo, essas variáveis não foram usadas para explicar o churn.
+
+### Etapas do pré-processamento
+
+- Remoção de clientes duplicados (`cliente_id` repetido).
+- Conversão das colunas de data para o tipo `datetime`.
+- Padronização de categorias (`plano`, `canal_aquisicao`) e tratamento de ausências disfarçadas — por exemplo, `"?"` na região.
+- Correção da escala de `valor_mensal`, dividindo valores em centavos por `100`.
+- Tratamento de valores impossíveis em idade.
+- **Feature engineering:** `recencia`, `meses_assinatura` e `receita_acumulada`.
+
+---
+
+## 🤖 Frameworks e Avaliação
+
+Este projeto aplica frameworks de análise de negócio para extrair valor estatístico dos dados:
+
+### 🔹 Cohort
+
+Matriz de retenção por safra de assinatura, analisada por linha, coluna e diagonal.
+
+### 🔹 RFM adaptado
+
+Como não há compra repetida, adaptamos as três dimensões:
+
+- **Recência:** dias desde o último acesso.
+- **Frequência:** uso no último mês.
+- **Monetário:** valor do plano.
+
+A segmentação foi validada pela taxa de churn de cada grupo.
+
+### 🔹 Pareto
+
+Análise da concentração dos motivos de cancelamento para identificar os poucos motivos responsáveis pela maioria das saídas.
+
+---
+
+## 📈 Insights e Conclusões
+
+### Principais descobertas
+
+1. **O NPS é o sinal mais forte de churn:**
+   - Clientes que cancelaram tiveram NPS médio de **4,1**.
+   - Clientes que permaneceram tiveram NPS médio de **7,4**.
+
+2. **A retenção piorou nas safras mais recentes:**
+   - Comparando o mesmo mês de vida entre coortes, as safras de **2023 retêm menos** que as de 2022.
+   - Isso pode indicar mudanças na qualidade da aquisição ou na experiência ao longo do tempo.
+
+3. **O plano Básico apresenta a maior taxa de cancelamento:**
+   - Idade, região e ciclo mensal/anual praticamente não separaram os grupos.
+
+4. **Poucos motivos concentram a maioria dos cancelamentos:**
+   - A análise de Pareto indica foco em **Preço** ou **Conteúdos Novos**.
+   - Essas hipóteses devem ser confirmadas com análises de custo e benchmarking com concorrentes.
+
+> **Nota importante:** todas as conclusões são hipóteses embasadas, não relações causais provadas. Confirmar causa exigiria experimentação, como testes A/B.
+
+---
+
+## 📁 Estrutura do Projeto
+
+```text
+.
 ├── README.md
-├── notebook
-│ └── estatistica_I.ipynb
-🚧 Próximos Passos
-Investigar a causa da piora de retenção nas safras recentes (o que mudou na aquisição ou no produto ao longo de 2023).
-Validar as hipóteses de churn com um teste A/B — por exemplo, uma ação de retenção direcionada aos clientes nos primeiros meses de vida.
-Construir um modelo preditivo de churn usando apenas as variáveis limpas (não contaminadas), com o NPS como principal preditor.
-Aprofundar a análise de funil de onboarding para reduzir o gargalo de conversão inicial.
+└── notebooks/
+    └── Estatística_I.ipynb
+```
+
+---
+
+## 🚧 Próximos Passos
+
+- [ ] Investigar a causa da piora de retenção nas safras recentes — o que mudou na aquisição ou no produto ao longo de 2023.
+- [ ] Validar as hipóteses de churn com um teste A/B, por exemplo, uma ação de retenção direcionada aos clientes nos primeiros meses de vida.
+- [ ] Construir um modelo preditivo de churn usando apenas variáveis limpas e não contaminadas, com o NPS como principal preditor.
+- [ ] Aprofundar a análise do funil de onboarding para reduzir o gargalo de conversão inicial.
