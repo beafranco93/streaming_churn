@@ -11,7 +11,7 @@ Utilizamos análise exploratória de dados — limpeza, análise univariada e bi
 
 ### 📄 Análise completa
 
-- **Notebook:** [`Estatística I`](notebooks/Estatística_I.ipynb)
+- **Notebook:** [`Estatística I`](https://github.com/beafranco93/streaming_churn/blob/main/notebooks/Estat%C3%ADstica_I.ipynb)
 
 ---
 
