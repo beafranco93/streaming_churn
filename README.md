@@ -133,8 +133,13 @@ Análise da concentração dos motivos de cancelamento para identificar os pouco
 ```text
 .
 ├── README.md
-└── notebooks/
-    └── Estatística_I.ipynb
+├── requirements.txt
+├── data/
+├── notebooks/
+│   └── Estatística_I.ipynb
+├── reports/
+│   └── figures/
+└── src/
 ```
 
 ---
